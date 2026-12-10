@@ -356,7 +356,6 @@ def _confirm_text(st):
 def _confirm_btns(st):
     return [[style_btn(f"✅ 𝐂ᴏɴғɪʀᴍ ({P_INR}{st['total_cost']})", b"smm_confirm", "success", icon=5409320020058584473)],
             [style_btn("❌ 𝐂ᴀɴᴄᴇʟ", b"smm_cancel", "danger", icon=6129888444245089008)]]
-
 def register_smm(bot):
     @bot.on(events.NewMessage(pattern=r"(?i)^/(linkguide|links)(?:@\w+)?$"))
     async def cmd_linkguide(e):
@@ -439,7 +438,7 @@ def register_smm(bot):
                 buttons=[[Button.inline("❌ 𝐂ᴀɴᴄᴇʟ", b"smm_cancel")]]
             )
 
-                if st["step"] == "qty":
+        if st["step"] == "qty":
             try:
                 qty = int(text)
             except ValueError:
