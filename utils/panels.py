@@ -66,6 +66,8 @@ async def _tempora():
 async def _tglion():
     from plugins.tglion import tl_call
     r = await tl_call(action="get_balance")
+    if r.get("balance") is None:
+        raise RuntimeError(r.get("message") or r.get("error") or str(r))
     return float(r.get("balance")), os.getenv("TGLION_BALANCE_CURRENCY", "usd")
 
 
