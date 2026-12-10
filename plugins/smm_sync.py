@@ -64,10 +64,10 @@ TYPE_WORDS = [
     ("Likes", ("like", "heart", "favorite")),
 ]
 
-DEFAULT_MARGIN = float(os.getenv("SMM_PROFIT_PERCENT", "40"))
-MIN_PROFIT = float(os.getenv("SMM_MIN_PROFIT", "2"))
-RATE_MULTIPLIER = float(os.getenv("SMM_RATE_MULTIPLIER", "1"))  # set e.g. 88 if panel shows USD
-SYNC_HOURS = float(os.getenv("SMM_SYNC_HOURS", "6"))
+DEFAULT_MARGIN = float(os.getenv("SMM_PROFIT_PERCENT") or "40")
+MIN_PROFIT = float(os.getenv("SMM_MIN_PROFIT") or "2")
+RATE_MULTIPLIER = float(os.getenv("SMM_RATE_MULTIPLIER") or "1")  # set e.g. 88 if panel shows USD
+SYNC_HOURS = float(os.getenv("SMM_SYNC_HOURS") or "6")
 
 
 def _has(text, words):
