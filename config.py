@@ -1,10 +1,15 @@
 import os
+import sys
 import sqlite3
 import logging
 from telethon import TelegramClient
 from dotenv import load_dotenv
 
-logging.basicConfig(format='%(asctime)s - %(name)s - %(levelname)s - %(message)s', level=logging.INFO)
+logging.basicConfig(
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    level=logging.INFO,
+    stream=sys.stdout,
+)
 logger = logging.getLogger(__name__)
 
 def load_env_file(path=".env"):
@@ -183,7 +188,7 @@ P_ACC = '👤'
 
 # ================= HERO SMS =================
 # Website: https://hero-sms.com  (WhatsApp Server 1/2, Telegram Server 3, other OTP numbers)
-HERO_SMS_API_KEY = os.getenv("HERO_SMS_API_KEY", "b4d7c0d1e0AA1e8591A691A53647c0c2").strip()
+HERO_SMS_API_KEY = os.getenv("HERO_SMS_API_KEY", "").strip()
 HERO_SMS_WEB_URL = os.getenv("HERO_SMS_WEB_URL", "https://hero-sms.com")
 HERO_SMS_API_URL = os.getenv("HERO_SMS_API_URL", "https://hero-sms.com/stubs/handler_api.php")
 
